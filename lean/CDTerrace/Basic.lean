@@ -219,6 +219,21 @@ public section
 @[expose] def twobladeMaxNullity (n : Nat) : Nat :=
   2 ^ (n - 1) - 4
 
+/-- Reusable predicate-counter over $[0, m)$. -/
+@[expose] def countPred (Q : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | m + 1 => countPred Q m + (if Q m then 1 else 0)
+
+/-- General finite sum $\sum_{k=0}^{m-1} f(k)$. -/
+@[expose] def sumNat (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | m + 1 => sumNat f m + f m
+
+/-- Bounded universal quantifier over $[0, m)$. -/
+@[expose] def allNat (P : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | m + 1 => P m && allNat P m
+
 /-! ### Foundational All-$n$ Algebraic Properties of `cdSign` -/
 
 theorem cdSign_val_pm1 : ∀ n i j, cdSign n i j = 1 ∨ cdSign n i j = -1 := by

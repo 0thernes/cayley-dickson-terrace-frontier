@@ -853,10 +853,7 @@ theorem twoblade_bdi_eq_iff_four (n : Nat) (hn : 4 ≤ n) :
 
 /-! ### Clean Reusable 1D & 2D Summation Helpers -/
 
-/-- General finite sum $\sum_{k=0}^{m-1} f(k)$. -/
-@[expose] def sumNat (f : Nat → Nat) : Nat → Nat
-  | 0 => 0
-  | m + 1 => sumNat f m + f m
+-- `sumNat` is defined in `CDTerrace.Basic`.
 
 theorem sumNat_ext (f g : Nat → Nat) (m : Nat) (h : ∀ k, k < m → f k = g k) :
     sumNat f m = sumNat g m := by

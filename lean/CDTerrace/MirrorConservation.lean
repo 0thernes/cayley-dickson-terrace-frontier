@@ -29,10 +29,7 @@ namespace CDTerrace
 
 public section
 
-/-- Reusable predicate-counter over $[0, m)$. -/
-@[expose] def countPred (Q : Nat → Bool) : Nat → Nat
-  | 0 => 0
-  | m + 1 => countPred Q m + (if Q m then 1 else 0)
+-- `countPred` is defined in `CDTerrace.Basic`.
 
 theorem countPred_add (Q : Nat → Bool) (a b : Nat) :
     countPred Q (a + b) = countPred Q a + countPred (fun k => Q (a + k)) b := by

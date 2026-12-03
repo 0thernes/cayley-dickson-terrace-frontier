@@ -573,7 +573,10 @@ def test_documentation_bijections_lean_symbols_and_no_stale_prose() -> None:
     bp_text = (ROOT / "docs" / "site" / "blueprint.html").read_text(encoding="utf-8")
 
     assert len(comp["theorem_names"]) == 29
-    assert [t["id"] for t in fy["theorems"]] == expected_ids
+    assert fy["version"] == "v0.4"
+    assert (ROOT / "formalization.yaml").read_text(encoding="utf-8") == (
+        ROOT / "lean" / "formalization.yaml"
+    ).read_text(encoding="utf-8")
     for tid in expected_ids:
         assert f"abbrev {tid}Stmt" in ch_text, f"Missing {tid}Stmt in Challenge.lean"
         assert f"| `{tid}` |" in sf_text, f"Missing {tid} row in docs/statement-fidelity.md"
@@ -590,13 +593,13 @@ def test_documentation_bijections_lean_symbols_and_no_stale_prose() -> None:
     zen = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     sub_text = (ROOT / "docs" / "submission-packet.md").read_text(encoding="utf-8")
     assert cff["title"] == canonical_title
-    assert fy["title"] == canonical_title
+    assert fy["project"]["name"] == canonical_title
     assert zen["title"] == canonical_title
     assert canonical_title.replace("Cayley-Dickson", "Cayley--Dickson") in sub_text
 
-    # Required Palomar fields in formalization.yaml
-    for field in ("authorship", "origin", "sources", "automation", "limitations", "review_status"):
-        assert field in fy, f"Missing Palomar field {field!r} in lean/formalization.yaml"
+    # Required official Palomar v0.4 fields in formalization.yaml
+    for field in ("project", "classification", "sources", "status", "automation", "review"):
+        assert field in fy, f"Missing Palomar v0.4 field {field!r} in lean/formalization.yaml"
 
     # Guard against regression of previously fixed wrong formulas or Bott-Rupture / 0thernes LLC strings
     for bad_formula in ("2^{n-2}(2^{n-1}-1)(2^{n-2}-1)", "4^n + 3\\cdot 2^n - 4"):
@@ -629,7 +632,7 @@ def test_version_governance_accessibility_and_csp() -> None:
         ("rust/Cargo.toml", rf'^version\s*=\s*"{re.escape(ver)}"'),
         ("c/include/cd_terrace.h", rf'^#define CD_TERRACE_VERSION "{re.escape(ver)}"'),
         ("lean/lakefile.toml", rf'^version\s*=\s*"{re.escape(ver)}"'),
-        ("lean/formalization.yaml", rf'^version:\s*"{re.escape(ver)}"'),
+        ("lean/formalization.yaml", rf'^release_version:\s*"{re.escape(ver)}"'),
         ("CITATION.cff", rf'^version:\s*"{re.escape(ver)}"'),
         (".zenodo.json", rf'"version":\s*"{re.escape(ver)}"'),
         ("CHANGELOG.md", rf"^## \[?v?{re.escape(ver)}\]?"),

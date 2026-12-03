@@ -1,156 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
-schema_version: "1.1"
-id: "0TH-2026-019"
-repository: "https://github.com/0thernes/cayley-dickson-terrace-frontier"
-version: "3.0.0"
-title: "The Dyadic-Palindromic Terrace Law, Gray-Code Spectral Band Gaps, Odd-Parity Zero-Divisor Exclusion, and Coordinate Norm-Multiplicativity Ruptures Across Cayley-Dickson Algebras"
-authorship:
-  name: "Alexander Stephen Donahue"
-  orcid: "0009-0006-8168-9648"
-  affiliation: "Independent Researcher, Spokane, WA, USA"
-  email: "0_0@0thernes.art"
-author:
-  name: "Alexander Stephen Donahue"
-  orcid: "0009-0006-8168-9648"
-  affiliation: "Independent Researcher, Spokane, WA, USA"
-  email: "0_0@0thernes.art"
-origin: "Original independent research formalization authored from scratch in zero-Mathlib Lean 4.35.0; prior results formally re-verified (Moreno 1998 2-blade 4-divisibility, de Marrais 2000 7xK_{2,2,2} sedenion box-kites, and Lam-Yiu 1987 [10,10,16] ceiling) are explicitly credited."
+version: "v0.4"
+release_version: "3.0.0"
+
+project:
+  name: "The Dyadic-Palindromic Terrace Law, Gray-Code Spectral Band Gaps, Odd-Parity Zero-Divisor Exclusion, and Coordinate Norm-Multiplicativity Ruptures Across Cayley-Dickson Algebras"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization (29 Palomar Comparator targets across
+    28 headline theorems T1a-T6c plus master conjunction ALL; 45 axiom-audited
+    declarations strictly within [propext, Classical.choice, Quot.sound]) proving
+    six pillars across all 2^n-dimensional generalized Cayley-Dickson algebras
+    CD_n(gamma) and all 2^n signatures: (I) multiplicative sign factorization,
+    k-independent 2x2 block-sign flip law, full 2-blade bilinear nilpotency
+    criterion, nilpotent mirror-inversion law, mirror-pair spectral conservation,
+    and exact left-annihilator Z-basis isomorphism (T1a-T1f); (II) exact 4-branch
+    2-blade nullity doubling recurrence, universal 4-divisibility (specializing
+    Moreno 1998) and 2^(n-1)-4 ceiling strictly below the Biss-Dugger-Isaksen
+    formula 2^n-4n+4 for n >= 5, closed-form nullity mass and non-ZD counts,
+    Dyadic-Palindromic Terrace Law, top terrace bin/jump, and universal all-signature
+    midpoint-42 law H_n^gamma(2^(n-2)) = 42 * 2^(n-4) (T2a-T2f); (III) Euclidean
+    coordinate right-compatibility graph doubling, exact clique number n+5 for all
+    n >= 3, arithmetic saturation/rupture vs Hurwitz-Radon rho(2^n) for n >= 6, and
+    [2^n, n+5, 2^n] / [2^(n-1), 2(n+4), 2^n] coordinate pairs (T3a-T3d); (IV) pure-kernel
+    2^16 Sedenion Triple-42 & Fano 7+28+7 duality (re-verifying Lam-Yiu 1987 [10,10,16]
+    coordinate ceiling and de Marrais 2000 7xK_{2,2,2} box-kites), CD_4/CD_5 split
+    phase classifications, certified [14,14,32] Pathion and [16,16,64] Chingon
+    witnesses + unit lemma, pure-kernel 2^32 exhaustion proving r_max(CD_5) = 14 with
+    strict 7+7 rigidity, and CD_6(56) spectral gap (T4a-T4f); (V) universal all-n
+    Binary Reflected Gray-Code bit-locking, exponential spectral band gap at
+    flipMask = 2^n - 8, and complete 2^(n-3) - 4 gapped-signature dichotomy (T5a-T5c);
+    (VI) universal mod-2 twisted-group-algebra Frobenius involution, fraction-free
+    odd-pivot integral matrix inversion excluding all odd-coordinate-sum zero divisors,
+    and universal non-singularity of all signed odd-support unit blades (T6a-T6c).
+  authors:
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+  responsible_maintainers:
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.RA"
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "17A35"
+    - "17D05"
+    - "11E25"
+    - "05C69"
+    - "03B35"
+
 sources:
-  - "paper/main.tex (AMS-LaTeX preprint, v3.0.0)"
-  - "paper/references.bib (30 entries: 28/30 live Crossref/arXiv verified + 2 print-only classics)"
-  - "lean/Challenge.lean & lean/PalomarChallenge.lean (29 Palomar Comparator targets)"
-automation:
-  ai_assisted: true
-  tools_and_models:
-    - "Antigravity agentic coding and formal-verification environment (Gemini-family LLM assistance)"
-    - "Lean 4.35.0 (leanprover/lean4:v4.35.0), zero Mathlib"
-    - "Six independent proof kernels: lean, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron"
-    - "Tri-language exact arithmetic engines: Rust (#![forbid(unsafe_code)]), ISO C11 (-Werror), Python (fractions.Fraction oracle)"
-  human_role: "Alexander Stephen Donahue conceived the research program, directed the mathematical scope and statement contracts, reviewed all epistemic boundaries, audited all formal specifications against the manuscript, and takes full scholarly responsibility."
-  verification_basis: "Every [LEAN-6K] claim rests strictly on six-kernel machine checking with zero sorry, zero admit, zero native_decide, zero custom axioms, and zero trust in any AI model."
-review_status: "Preprint; not submitted to or reviewed by an external peer-reviewed journal. All 29 Palomar Comparator targets and 45 axiom-audited declarations are independently machine-checked across six Lean 4.35.0 kernels."
-limitations:
-  - "Pillars 2 (T2a-T2e), 3 (T3a-T3d), and 4 (T4a, T4b, T4d, T4e) govern Euclidean Cayley-Dickson coordinate subspaces; general non-coordinate real sums-of-squares formulas [r, s, N] are not claimed solved (ALG-035 open)."
-  - "Pillar 6 (T6a-T6c) universally excludes ALL odd-coordinate-sum integer elements and ALL signed odd-support unit blades (3-, 5-, 7-blades, ...) from being zero divisors across every n and every signature; even-parity higher-blade (k >= 4) zero-divisor varieties Z(A_n) remain open (ALG-039 open)."
-  - "Exact symmetric coordinate ceiling r_max(CD_n) for n >= 6 and lifting the 280-subspace census C2 into Lean remain open (COMB-040 open)."
-  - "Classical external theorems cited for context (Biss-Dugger-Isaksen 2^n - 4n + 4 bound; Hurwitz-Radon-Adams interpretation of rho(2^n)) are not formalized in Lean; Lean proves the Cayley-Dickson bounds and arithmetic comparisons against their closed formulas."
-license:
-  code: "Apache-2.0"
-  documentation: "CC-BY-4.0"
-prover:
-  name: "Lean 4"
-  version: "4.35.0"
-  toolchain: "leanprover/lean4:v4.35.0"
-  mathlib: false
-  zero_mathlib: true
-  module_system: true
-verification:
-  allowed_axioms:
+  - title: "The Dyadic-Palindromic Terrace Law, Gray-Code Spectral Band Gaps, Odd-Parity Zero-Divisor Exclusion, and Coordinate Norm-Multiplicativity Ruptures Across Cayley-Dickson Algebras"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/cayley-dickson-terrace-frontier"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original independent research preprint (0TH-2026-019, v3.0.0; Independent Researcher, Spokane, WA, USA) presenting and formalizing Pillars I-VI from scratch in zero-Mathlib Lean 4.35.0."
+  - title: "The Zero Divisors of the Cayley-Dickson Algebras over the Real Numbers"
+    authors:
+      - "R. Guillermo Moreno"
+    id: "https://arxiv.org/abs/q-alg/9710013"
+    type: "paper"
+    relationship: "background"
+    note: "Prior 4-divisibility result for zero-divisor annihilator dimensions; T2b gives an independent elementary all-n 2-blade proof specializing Moreno's 4-divisibility."
+  - title: "The 42 Assessors and the Box-Kites They Fly: Diagonal Axis-Pair Systems of Zero-Divisors in the Sedenions' 16 Dimensions"
+    authors:
+      - "Robert P. C. de Marrais"
+    id: "https://arxiv.org/abs/math/0011260"
+    type: "paper"
+    relationship: "background"
+    note: "Prior discovery of the 42 sedenion assessors forming 7xK_{2,2,2} box-kites; T4b formally re-verifies this structure under pure algebraic vanishing-product adjacency."
+  - title: "Sums of Squares Formulae near the Hurwitz-Radon Range"
+    authors:
+      - "Kee Yuen Lam"
+      - "Paul Y. H. Yiu"
+    id: "https://doi.org/10.1090/conm/058.2/893847"
+    type: "paper"
+    relationship: "background"
+    note: "Prior [10,10,16] ceiling context; T4a formally verifies the exact 10D Euclidean coordinate subspace ceiling and 42 maximal subspaces in sedenions."
+  - title: "Large Annihilators in Cayley-Dickson Algebras"
+    authors:
+      - "Daniel K. Biss"
+      - "Daniel Dugger"
+      - "Daniel C. Isaksen"
+    id: "https://doi.org/10.1080/00927870701724094"
+    type: "paper"
+    relationship: "background"
+    note: "Cited for the classical 2^n - 4n + 4 maximum annihilator bound (not formalized in Lean); T2b proves the arithmetic separation 2^(n-1) - 4 < 2^n - 4n + 4 for all n >= 5."
+  - title: "The Hurwitz Sum-of-Squares Problem Depends on the Base Field"
+    authors:
+      - "Chi Zhang"
+      - "Haoran Zhu"
+    id: "https://arxiv.org/abs/2605.00590"
+    type: "paper"
+    relationship: "background"
+    note: "Background context for base-field sensitivity in Hurwitz sums-of-squares; T4d formalizes the elementary integral-domain and Gaussian-integer unit lemma c^2 = 1 -> c = +-1."
+
+status:
+  scope: >-
+    Unconditional zero-Mathlib Lean 4.35.0 proofs of all 28 headline theorems (T1a-T6c)
+    and master conjunction ALL (29 Palomar Comparator targets, 45 audited declarations)
+    checked across 6 independent proof kernels (lean, leanchecker-paranoid, lean4lean,
+    nanoda, con-leche, con-ron). Explicit scope boundaries and open problems not claimed:
+    (1) Pillars II-IV govern Euclidean Cayley-Dickson coordinate subspaces; general
+    non-coordinate real sums-of-squares formulas [r, s, N] remain open (ALG-035);
+    (2) Pillar VI excludes all odd-coordinate-sum integer elements and all signed
+    odd-support unit blades from being zero divisors, while even-parity higher-blade
+    (k >= 4) zero-divisor varieties Z(A_n) remain open (ALG-039); (3) exact symmetric
+    coordinate ceiling r_max(CD_n) for n >= 6 and lifting the 280-subspace census into
+    Lean remain open (COMB-040); (4) classical external theorems (Biss-Dugger-Isaksen
+    2^n - 4n + 4 bound and Hurwitz-Radon-Adams optimality of rho(2^n)) are cited for
+    context rather than formalized in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
-  forbid_sorry: true
-  forbid_admit: true
-  forbid_native_decide: true
-  forbid_custom_axioms: true
-  independent_kernels:
-    - "lean (Lean 4.35.0 C++ kernel)"
-    - "leanchecker-paranoid"
-    - "lean4lean"
-    - "nanoda"
-    - "con-leche"
-    - "con-ron"
-  statement_contract:
-    challenge: "PalomarChallenge"
-    solution: "PalomarSolution"
-    comparator_config: "comparator.json"
-    comparator_flags: "--paranoid"
-theorems:
-  - id: "T1a"
-    name: "cdSignGamma_factorization"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T1b"
-    name: "blockDeltaGamma_eq"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T1c"
-    name: "cdSignGamma_anticomm / twoblade_nilpotent_full_iff"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T1d"
-    name: "nilpotent_mirror_law"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T1e"
-    name: "mirror_sum_conservation / midpoint_stratum_invariance"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T1f"
-    name: "twoblade_left_annihilator_basis_exact"
-    module: "CDTerrace.MirrorConservation"
-  - id: "T2a"
-    name: "nullity_doubling_lower / upper / axis / cross"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T2b"
-    name: "nullity_mod4_and_bound / twoblade_ceiling_attained / twoblade_strictly_below_bdi / twoblade_bdi_eq_iff_four"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T2c"
-    name: "totalNullityMass_all_n / nonZDCount_all_n"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T2d"
-    name: "terrace_interleave_even / odd / terrace_palindrome_all_n"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T2e"
-    name: "terrace_top_bin_all_n / terrace_top_jump_all_n"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T2f"
-    name: "terrace_midpoint_std_all_n / universal_split_midpoint_42"
-    module: "CDTerrace.TerraceLaw"
-  - id: "T3a"
-    name: "rightCompat_doubling_* / universal_right_multipliers_all_n"
-    module: "CDTerrace.HurwitzRupture"
-  - id: "T3b"
-    name: "compat_clique_le_all_n / cdMaxClique_valid"
-    module: "CDTerrace.HurwitzRupture"
-  - id: "T3c"
-    name: "hurwitz_radon_saturation_345 / hurwitz_radon_rupture_all_ge6"
-    module: "CDTerrace.HurwitzRupture"
-  - id: "T3d"
-    name: "compatClique_implies_full_normMult / asymmetric_doubling_tower_all_n"
-    module: "CDTerrace.HurwitzRupture"
-  - id: "T4a"
-    name: "sedenion_42_fano_duality / sedenion_no_11d_coord_subspace / sedenion_bad_planes_split_2_2"
-    module: "CDTerrace.FiniteCertificates"
-  - id: "T4b"
-    name: "bladeProdCoord4_eq_cdMul / sedenion_box_kites_7x6"
-    module: "CDTerrace.FiniteCertificates"
-  - id: "T4c"
-    name: "split_sedenion_4_phases / split_pathion_8_phases"
-    module: "CDTerrace.FiniteCertificates"
-  - id: "T4d"
-    name: "pathion_14_and_chingon_16_witnesses / domain_sq_eq_one_imp / int_sq_eq_one_iff / gaussInt_sq_eq_one_iff"
-    module: "CDTerrace.FiniteCertificates"
-  - id: "T4e"
-    name: "pathion_exact_ceiling_14_and_7_7_rigidity"
-    module: "CDTerrace.PathionRupture"
-  - id: "T4f"
-    name: "cd6_split56_interior_spectral_gap"
-    module: "CDTerrace.PathionRupture"
-  - id: "T5a"
-    name: "gray_code_bit_locking_all_n"
-    module: "CDTerrace.SpectralGaps"
-  - id: "T5b"
-    name: "exponential_spectral_band_gap_all_n"
-    module: "CDTerrace.SpectralGaps"
-  - id: "T5c"
-    name: "complete_spectral_gap_dichotomy_all_n"
-    module: "CDTerrace.SpectralGaps"
-  - id: "T6a"
-    name: "twisted_frobenius_mod2_involution"
-    module: "CDTerrace.OddBladeExclusion"
-  - id: "T6b"
-    name: "odd_parity_zero_divisor_exclusion_all_n"
-    module: "CDTerrace.OddBladeExclusion"
-  - id: "T6c"
-    name: "odd_support_unit_blades_non_zd_all_n"
-    module: "CDTerrace.OddBladeExclusion"
-open_problems_explicitly_not_claimed:
-  - "ALG-035: Optimal general real sums-of-squares formula [r, s, n] outside Cayley-Dickson coordinate subspaces (e.g., whether [16, 16, 32] fails over R beyond coordinate subspaces)"
-  - "ALG-039: Full classification of even-parity higher-blade (k >= 4) zero-divisor varieties Z(A_n) for n >= 5"
-  - "COMB-040: Exact maximum symmetric coordinate subspace dimension r_max(CD_n) for general n >= 6"
+
+automation:
+  methods:
+    - method: "manual"
+      notes: >-
+        Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA) conceived
+        the research program, directed mathematical scope and statement contracts,
+        reviewed epistemic boundaries, audited formal specifications against the
+        manuscript, and takes full scholarly responsibility.
+    - method: "agent"
+      models:
+        - "Gemini (Antigravity)"
+      framework: "Antigravity"
+      notes: >-
+        Assisted with zero-Mathlib Lean 4.35.0 proof engineering, tri-language exact
+        arithmetic engines (Rust, ISO C11, Python), and AMS-LaTeX manuscript drafting
+        under human direction. Every kernel-checked claim rests strictly on six-kernel
+        machine verification with zero trust in any AI model.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Independent preprint (0TH-2026-019, v3.0.0); not submitted to or reviewed by an
+    external peer-reviewed journal. All 29 Palomar Comparator targets and 45 audited
+    declarations pass all 6 independent Lean 4.35.0 proof kernels plus a live
+    tamper-injecting negative comparator gate, Rust/C11/Python exact differential
+    engines, ASan/UBSan + 100k fuzzing, and RFC 3161 / OpenTimestamps provenance.

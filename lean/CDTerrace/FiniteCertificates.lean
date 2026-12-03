@@ -43,9 +43,7 @@ public section
 
 /-! ### Small Core Helpers (Zero-Mathlib, $O(\log N)$ Kernel Stack Depth) -/
 
-@[expose] def allNat (P : Nat → Bool) : Nat → Bool
-  | 0 => true
-  | m + 1 => P m && allNat P m
+-- `allNat` is defined in `CDTerrace.Basic`.
 
 theorem allNat_eq_true (P : Nat → Bool) : ∀ m, allNat P m = true ↔ ∀ k, k < m → P k = true := by
   intro m
