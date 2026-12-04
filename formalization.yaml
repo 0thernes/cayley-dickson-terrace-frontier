@@ -8,30 +8,36 @@ project:
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization (29 Palomar Comparator targets across
     28 headline theorems T1a-T6c plus master conjunction ALL; 45 axiom-audited
-    declarations strictly within [propext, Classical.choice, Quot.sound]) proving
-    six pillars across all 2^n-dimensional generalized Cayley-Dickson algebras
-    CD_n(gamma) and all 2^n signatures: (I) multiplicative sign factorization,
-    k-independent 2x2 block-sign flip law, full 2-blade bilinear nilpotency
-    criterion, nilpotent mirror-inversion law, mirror-pair spectral conservation,
-    and exact left-annihilator Z-basis isomorphism (T1a-T1f); (II) exact 4-branch
-    2-blade nullity doubling recurrence, universal 4-divisibility (specializing
-    Moreno 1998) and 2^(n-1)-4 ceiling strictly below the Biss-Dugger-Isaksen
-    formula 2^n-4n+4 for n >= 5, closed-form nullity mass and non-ZD counts,
-    Dyadic-Palindromic Terrace Law, top terrace bin/jump, and universal all-signature
-    midpoint-42 law H_n^gamma(2^(n-2)) = 42 * 2^(n-4) (T2a-T2f); (III) Euclidean
-    coordinate right-compatibility graph doubling, exact clique number n+5 for all
-    n >= 3, arithmetic saturation/rupture vs Hurwitz-Radon rho(2^n) for n >= 6, and
-    [2^n, n+5, 2^n] / [2^(n-1), 2(n+4), 2^n] coordinate pairs (T3a-T3d); (IV) pure-kernel
-    2^16 Sedenion Triple-42 & Fano 7+28+7 duality (re-verifying Lam-Yiu 1987 [10,10,16]
-    coordinate ceiling and de Marrais 2000 7xK_{2,2,2} box-kites), CD_4/CD_5 split
-    phase classifications, certified [14,14,32] Pathion and [16,16,64] Chingon
+    declarations strictly within [propext, Classical.choice, Quot.sound]) combining
+    formal re-verifications of prior Cayley-Dickson results (Moreno 1998 4-divisibility
+    specialized to 2-blades in T2b, Lam-Yiu 1987 [10,10,16] sedenion coordinate
+    ceiling in T4a, and de Marrais 2000 7xK_{2,2,2} sedenion box-kites in T4b) with
+    original all-n and finite-certificate theorems across generalized Cayley-Dickson
+    algebras CD_n(gamma) and all 2^n signatures: (I) multiplicative sign factorization,
+    k-independent 2x2 block-sign flip law, full 2-blade bilinear nilpotency criterion,
+    nilpotent mirror-inversion law, mirror-pair spectral conservation, and exact
+    left-annihilator Z-basis isomorphism (T1a-T1f, original); (II) exact 4-branch
+    2-blade nullity doubling recurrence, 2-blade 4-divisibility (independently proving
+    Moreno 1998 for 2-blades) and attained 2^(n-1)-4 ceiling strictly below the
+    Biss-Dugger-Isaksen formula 2^n-4n+4 for n >= 5, closed-form nullity mass and
+    non-ZD counts, Dyadic-Palindromic Terrace Law, top terrace bin/jump, and universal
+    all-signature midpoint-42 law H_n^gamma(2^(n-2)) = 42 * 2^(n-4) (T2a-T2f);
+    (III) Euclidean coordinate right-compatibility graph doubling, exact clique number
+    n+5 for all n >= 3, arithmetic saturation/rupture vs Hurwitz-Radon rho(2^n) for
+    n >= 6, and [2^n, n+5, 2^n] / [2^(n-1), 2(n+4), 2^n] coordinate pairs (T3a-T3d,
+    original); (IV) pure-kernel 2^16 Sedenion Triple-42 & Fano 7+28+7 duality
+    (formalizing the Lam-Yiu 1987 [10,10,16] coordinate ceiling and de Marrais 2000
+    7xK_{2,2,2} box-kites alongside original 2+2 bad-plane and Fano counts), CD_4/CD_5
+    split phase classifications, certified [14,14,32] Pathion and [16,16,64] Chingon
     witnesses + unit lemma, pure-kernel 2^32 exhaustion proving r_max(CD_5) = 14 with
     strict 7+7 rigidity, and CD_6(56) spectral gap (T4a-T4f); (V) universal all-n
-    Binary Reflected Gray-Code bit-locking, exponential spectral band gap at
-    flipMask = 2^n - 8, and complete 2^(n-3) - 4 gapped-signature dichotomy (T5a-T5c);
-    (VI) universal mod-2 twisted-group-algebra Frobenius involution, fraction-free
-    odd-pivot integral matrix inversion excluding all odd-coordinate-sum zero divisors,
-    and universal non-singularity of all signed odd-support unit blades (T6a-T6c).
+    Binary Reflected Gray-Code bit-locking, exponential spectral band gap on
+    (2^(n-2), 3*2^(n-3)) (2^(n-3) - 1 integers containing 2^(n-5) - 1 consecutive
+    mod-4 bins) at flipMask = 2^n - 8, and complete 2^(n-3) - 4 gapped-signature
+    dichotomy (T5a-T5c, original); (VI) universal mod-2 twisted-group-algebra Frobenius
+    involution, fraction-free odd-pivot integral matrix inversion excluding all
+    odd-coordinate-sum zero divisors, and universal non-singularity of all signed
+    odd-support unit blades (T6a-T6c, original).
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -59,31 +65,45 @@ sources:
     authors:
       - "Alexander Stephen Donahue"
     id: "https://github.com/0thernes/cayley-dickson-terrace-frontier"
-    type: "original-proof"
+    type: "preprint"
     relationship: "other"
-    note: "Original independent research preprint (0TH-2026-019, v3.0.0; Independent Researcher, Spokane, WA, USA) presenting and formalizing Pillars I-VI from scratch in zero-Mathlib Lean 4.35.0."
+    note: >-
+      Independent research preprint (0TH-2026-019, v3.0.0; Independent Researcher,
+      Spokane, WA, USA) accompanying this repository. Original contributions presented
+      and formalized here: Pillar I (T1a-T1f), Pillar II doubling recurrence, attained
+      ceiling & BDI separation, closed-form mass/non-ZD counts, Dyadic-Palindromic
+      Terrace Law, top jump, and all-signature midpoint-42 law (T2a, T2b ceiling/BDI,
+      T2c-T2f), Pillar III (T3a-T3d), Pillar IV bad-plane 2+2 split, Fano 7+28+7
+      subspace duality, split-phase classifications, Pathion/Chingon witnesses, pure-kernel
+      Pathion ceiling 14 with 7+7 rigidity, and CD_6(56) gap (T4a new counts, T4c-T4f),
+      Pillar V Gray-code bit-locking, exponential band gap, and gapped-signature dichotomy
+      (T5a-T5c), and Pillar VI odd-parity zero-divisor exclusion & odd-support blade
+      non-singularity (T6a-T6c). Previously known results formalized or independently
+      re-proved from prior sources below: Moreno (1998) 4-divisibility specialized to
+      2-blades (part of T2b), Lam-Yiu (1987) [10,10,16] sedenion coordinate ceiling
+      (part of T4a), and de Marrais (2000) 7xK_{2,2,2} sedenion box-kites (T4b).
   - title: "The Zero Divisors of the Cayley-Dickson Algebras over the Real Numbers"
     authors:
       - "R. Guillermo Moreno"
     id: "https://arxiv.org/abs/q-alg/9710013"
     type: "paper"
-    relationship: "background"
-    note: "Prior 4-divisibility result for zero-divisor annihilator dimensions; T2b gives an independent elementary all-n 2-blade proof specializing Moreno's 4-divisibility."
+    relationship: "independently-proves"
+    note: "Prior 4-divisibility theorem for real Cayley-Dickson zero-divisor annihilator dimensions; part of T2b gives an independent elementary all-n proof specialized to Euclidean 2-blades."
   - title: "The 42 Assessors and the Box-Kites They Fly: Diagonal Axis-Pair Systems of Zero-Divisors in the Sedenions' 16 Dimensions"
     authors:
       - "Robert P. C. de Marrais"
     id: "https://arxiv.org/abs/math/0011260"
     type: "paper"
-    relationship: "background"
-    note: "Prior discovery of the 42 sedenion assessors forming 7xK_{2,2,2} box-kites; T4b formally re-verifies this structure under pure algebraic vanishing-product adjacency."
+    relationship: "formalizes"
+    note: "Prior discovery of the 42 sedenion assessors forming 7xK_{2,2,2} box-kites; T4b formally verifies this previously known sedenion box-kite structure under pure algebraic vanishing-product adjacency (and T2f generalizes the 42 count to 42 * 2^(n-4) across all n >= 4 and all 2^n signatures)."
   - title: "Sums of Squares Formulae near the Hurwitz-Radon Range"
     authors:
       - "Kee Yuen Lam"
       - "Paul Y. H. Yiu"
     id: "https://doi.org/10.1090/conm/058.2/893847"
     type: "paper"
-    relationship: "background"
-    note: "Prior [10,10,16] ceiling context; T4a formally verifies the exact 10D Euclidean coordinate subspace ceiling and 42 maximal subspaces in sedenions."
+    relationship: "formalizes"
+    note: "Prior [10,10,16] sums-of-squares ceiling result; part of T4a formally verifies the 10D Euclidean coordinate subspace ceiling in sedenions alongside the project's original 42-subspace Fano 7+28+7 duality and 2+2 bad-plane counts."
   - title: "Large Annihilators in Cayley-Dickson Algebras"
     authors:
       - "Daniel K. Biss"
@@ -105,9 +125,13 @@ sources:
 status:
   scope: >-
     Unconditional zero-Mathlib Lean 4.35.0 proofs of all 28 headline theorems (T1a-T6c)
-    and master conjunction ALL (29 Palomar Comparator targets, 45 audited declarations)
-    checked across 6 independent proof kernels (lean, leanchecker-paranoid, lean4lean,
-    nanoda, con-leche, con-ron). Explicit scope boundaries and open problems not claimed:
+    and master conjunction ALL (29 Palomar Comparator targets, 45 audited declarations).
+    Explicit provenance distinction: T2b (4-divisibility part), T4a (10D coordinate
+    ceiling part), and T4b (7xK_{2,2,2} box-kites) formalize or independently re-prove
+    previously known results of Moreno (1998), Lam-Yiu (1987), and de Marrais (2000),
+    whereas T1a-T1f, T2a, T2b (ceiling & BDI separation), T2c-T2f, T3a-T3d, T4a (Fano
+    7+28+7 duality & 2+2 split), T4c-T4f, T5a-T5c, and T6a-T6c are original contributions.
+    Explicit scope boundaries and open problems not claimed:
     (1) Pillars II-IV govern Euclidean Cayley-Dickson coordinate subspaces; general
     non-coordinate real sums-of-squares formulas [r, s, N] remain open (ALG-035);
     (2) Pillar VI excludes all odd-coordinate-sum integer elements and all signed
@@ -147,6 +171,8 @@ review:
   notes: >-
     Independent preprint (0TH-2026-019, v3.0.0); not submitted to or reviewed by an
     external peer-reviewed journal. All 29 Palomar Comparator targets and 45 audited
-    declarations pass all 6 independent Lean 4.35.0 proof kernels plus a live
-    tamper-injecting negative comparator gate, Rust/C11/Python exact differential
-    engines, ASan/UBSan + 100k fuzzing, and RFC 3161 / OpenTimestamps provenance.
+    declarations are checked in the repository's own Lean 4.35.0 CI (lake build,
+    VerifyAxioms.lean, leanchecker, local multi-checker CI, and a tamper-injecting
+    negative comparator gate) alongside Rust/C11/Python exact differential engines,
+    ASan/UBSan + 100k fuzzing, and RFC 3161 / OpenTimestamps provenance, distinct
+    from Palomar's own recorded verification run.
